@@ -1,42 +1,41 @@
-name: Run Cryoablation Model
-
+name: renal-cryo
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+  workflow_dispatch:
 
 jobs:
-  run-simulation:
+  run:
     runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Miniconda and environment
-        uses: conda-incubator/setup-miniconda@v3
-        with:
-          auto-update-conda: true
-          python-version: "3.11"
-          environment-file: environment.yml
-          activate-environment: cryoablation-model
-
-      - name: Run quick simulation check
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: main,        args: "--noshow --workers 4"}
+          - {name: r2,          args: "--noshow --early-traces --sensitivity-tables --mc 1000 --bc-compare"}
+          - {name: sweeps,      args: "--noshow --protocol-sweeps --workers 4"}
+          - {name: conv-active, args: "--noshow --convergence active"}
+          - {name: conv-passive, args: "--noshow --convergence passive"}
+          - {name: conv-active-early, args: "--noshow --rate-window 1 --min-rate-window 1 --convergence active"}
+    defaults:
+      run:
         shell: bash -el {0}
-        run: |
-          # Automatically finds the main .py file in the root directory
-          SCRIPT=$(ls *.py | head -n 1)
-          echo "Running $SCRIPT..."
-          python "$SCRIPT" --quick --noshow
-
-      - name: Upload simulation tables and figures
-        uses: actions/upload-artifact@v4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
         with:
-          name: simulation-outputs
+          environment-file: environment.yml
+          activate-environment: cryo
+          auto-activate-base: false
+      - name: Self-check
+        run: python renal_cryo_v924.py --selfcheck
+      - name: Run ${{ matrix.name }}
+        run: python -u renal_cryo_v924.py ${{ matrix.args }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.name }}
           path: |
             *.csv
-            *.txt
             *.png
-            *.pdf
+            *.md
+            !README.md
