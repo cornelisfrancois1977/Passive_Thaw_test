@@ -10,11 +10,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: main,        args: "--noshow --workers 4"}
-          - {name: r2,          args: "--noshow --early-traces --sensitivity-tables --mc 1000 --bc-compare"}
-          - {name: sweeps,      args: "--noshow --protocol-sweeps --workers 4"}
-          - {name: conv-active, args: "--noshow --convergence active"}
-          - {name: conv-passive, args: "--noshow --convergence passive"}
+          - {name: main,              args: "--noshow --workers 4"}
+          - {name: r2,                args: "--noshow --early-traces --sensitivity-tables --mc 1000 --bc-compare"}
+          - {name: sweeps,            args: "--noshow --protocol-sweeps --workers 4"}
+          - {name: calibrate,         args: "--noshow --calibrate-isotherms cornelis_2025_isotherms.csv"}
+          - {name: conv-active,       args: "--noshow --convergence active"}
+          - {name: conv-passive,      args: "--noshow --convergence passive"}
           - {name: conv-active-early, args: "--noshow --rate-window 1 --min-rate-window 1 --convergence active"}
     defaults:
       run:
@@ -27,9 +28,9 @@ jobs:
           activate-environment: cryo
           auto-activate-base: false
       - name: Self-check
-        run: python renal_cryo_v924.py --selfcheck
+        run: python renal_cryo_v925.py --selfcheck
       - name: Run ${{ matrix.name }}
-        run: python -u renal_cryo_v924.py ${{ matrix.args }}
+        run: python -u renal_cryo_v925.py ${{ matrix.args }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
