@@ -1,0 +1,12 @@
+system,cryo_agent,probe_type,n_needles,condition,T_bath_C,iso_0C_mm,iso_m20C_mm,iso_m40C_mm,LIR20_pct,LIR40_pct,source
+A,Argon gas,IceSeed,1,FTF 10-5-10 37 C,37.0,24,15,8,62.50,33.33,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+A,Argon gas,IceSphere,1,FTF 10-5-10 37 C,37.0,31,22,13,70.97,41.94,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+A,Argon gas,IceRod,1,FTF 10-5-10 37 C,37.0,36,26,16,72.22,44.44,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+A,Argon gas,IcePearl,1,FTF 10-5-10 37 C,37.0,36,27,18,75.00,50.00,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+A,Argon gas,IceForce,1,FTF 10-5-10 37 C,37.0,42,32,23,76.19,54.76,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+B,Argon gas,Isolis spheric,1,FTF 10-5-10 room,22.0,36,27,20,75.00,55.56,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+B,Argon gas,Isolis ellipse,1,FTF 10-5-10 room,22.0,42,35,25,83.33,59.52,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+C,Liquid Nitrogen,2.4 spheric,1,F 10 min room,22.0,35,26,17,74.29,48.57,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+C,Liquid Nitrogen,2.4 elliptic,1,F 10 min room,22.0,38,30,22,78.95,57.89,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+C,Liquid Nitrogen,3.4 spheric,1,F 10 min room,22.0,38,30,22,78.95,57.89,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
+C,Liquid Nitrogen,3.4 elliptic,1,F 10 min room,22.0,41,33,25,80.49,60.98,Cornelis et al. 2025 CVIR Oncol 1:3 Table 1
