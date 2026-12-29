@@ -1,0 +1,42 @@
+name: Run Cryoablation Model
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+
+jobs:
+  run-simulation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Miniconda and environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          python-version: "3.11"
+          environment-file: environment.yml
+          activate-environment: cryoablation-model
+
+      - name: Run quick simulation check
+        shell: bash -el {0}
+        run: |
+          # Automatically finds the main .py file in the root directory
+          SCRIPT=$(ls *.py | head -n 1)
+          echo "Running $SCRIPT..."
+          python "$SCRIPT" --quick --noshow
+
+      - name: Upload simulation tables and figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-outputs
+          path: |
+            *.csv
+            *.txt
+            *.png
+            *.pdf
