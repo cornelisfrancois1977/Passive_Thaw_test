@@ -10,13 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: main,              args: "--noshow --workers 4"}
-          - {name: r2,                args: "--noshow --early-traces --sensitivity-tables --mc 1000 --bc-compare"}
-          - {name: sweeps,            args: "--noshow --protocol-sweeps --workers 4"}
-          - {name: calibrate,         args: "--noshow --calibrate-isotherms cornelis_2025_isotherms.csv"}
-          - {name: conv-active,       args: "--noshow --convergence active"}
-          - {name: conv-passive,      args: "--noshow --convergence passive"}
-          - {name: conv-active-early, args: "--noshow --rate-window 1 --min-rate-window 1 --convergence active"}
+          - {name: lit-calib,         script: "run_literature_calibrated.py", args: "--noshow --workers 4"}
+          - {name: main,              script: "renal_cryo_v926.py",           args: "--noshow --workers 4"}
+          - {name: r2,                script: "renal_cryo_v926.py",           args: "--noshow --early-traces --sensitivity-tables --mc 1000 --bc-compare"}
+          - {name: sweeps,            script: "renal_cryo_v926.py",           args: "--noshow --protocol-sweeps --workers 4"}
+          - {name: calibrate,         script: "renal_cryo_v926.py",           args: "--noshow --calibrate-isotherms cornelis_2025_isotherms.csv"}
+          - {name: conv-active,       script: "renal_cryo_v926.py",           args: "--noshow --convergence active"}
+          - {name: conv-passive,      script: "renal_cryo_v926.py",           args: "--noshow --convergence passive"}
+          - {name: conv-active-early, script: "renal_cryo_v926.py",           args: "--noshow --rate-window 1 --min-rate-window 1 --convergence active"}
     defaults:
       run:
         shell: bash -el {0}
@@ -30,7 +31,7 @@ jobs:
       - name: Self-check
         run: python renal_cryo_v926.py --selfcheck
       - name: Run ${{ matrix.name }}
-        run: python -u renal_cryo_v926.py ${{ matrix.args }}
+        run: python -u ${{ matrix.script }} ${{ matrix.args }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
