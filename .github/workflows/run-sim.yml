@@ -1,0 +1,50 @@
+name: Run Literature Calibrated Simulation
+
+on:
+  workflow_dispatch:
+    inputs:
+      h_gas:
+        description: 'Internal probe h_gas (W/m2K)'
+        required: true
+        default: '5000.0'
+      dt:
+        description: 'Time step dt (s) (use 0.002 if h_gas >= 10000)'
+        required: true
+        default: '0.01'
+      quick:
+        description: 'Quick 3-point Figure 4 sweep (true/false)'
+        required: true
+        default: 'false'
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install numpy matplotlib
+
+      - name: Run calibrated simulation
+        working-directory: .
+        env:
+          MPLCONFIGDIR: /tmp
+          MPLBACKEND: Agg
+        run: |
+          QUICK_FLAG=""
+          if [ "${{ github.event.inputs.quick }}" = "true" ]; then
+            QUICK_FLAG="--quick"
+          fi
+          python3 run_literature_calibrated.py --h-gas "${{ github.event.inputs.h_gas }}" --dt "${{ github.event.inputs.dt }}" $QUICK_FLAG --noshow
+
+      - name: Upload simulation outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: lit-calibrated-results
+          path: ./LIT_CALIB_*
