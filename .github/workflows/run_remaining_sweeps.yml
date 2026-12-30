@@ -1,0 +1,53 @@
+name: Run Remaining Sweeps and 5s Convergence
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-remaining:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip numpy matplotlib
+
+      - name: Run protocol sweeps (tau_probe, hybrid window, 60s release, insulated/shaft_cond passive, heat sink)
+        env:
+          MPLCONFIGDIR: /tmp
+          MPLBACKEND: Agg
+        run: |
+          python3 renal_cryo_v926.py --protocol-sweeps --workers 2 --noshow
+
+      - name: Run 5s literature-window convergence (active)
+        env:
+          MPLCONFIGDIR: /tmp
+          MPLBACKEND: Agg
+        run: |
+          python3 renal_cryo_v926.py --convergence active --h-gas 5000 --rate-window 5.0 --min-rate-window 1.0 --noshow
+
+      - name: Run 5s literature-window convergence (passive)
+        env:
+          MPLCONFIGDIR: /tmp
+          MPLBACKEND: Agg
+        run: |
+          python3 renal_cryo_v926.py --convergence passive --h-gas 5000 --rate-window 5.0 --min-rate-window 1.0 --noshow
+
+      - name: Upload CSV artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: remaining-r2-results
+          path: |
+            *.csv
+          retention-days: 30
