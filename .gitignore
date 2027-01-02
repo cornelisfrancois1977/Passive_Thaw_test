@@ -3,7 +3,10 @@ __pycache__/
 *.pyo
 *.pyd
 .env
+.env.*
 *.sqlite
 *.sqlite3
+*.pem
+*.key
 *.log
 .DS_Store
